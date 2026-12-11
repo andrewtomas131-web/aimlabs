@@ -51,7 +51,7 @@ La sensibilidad del mouse y la pantalla completa se ajustan en **Configuración*
 1. Instala **[Godot 4.7](https://godotengine.org/download)** (la versión estándar, no la de .NET).
 2. Clona el repositorio:
    ```bash
-   git clone <url-del-repositorio>
+   git clone https://github.com/andrewtomas131-web/aimlabs
    ```
 3. Abre Godot, dale a **Importar**, selecciona `project.godot` y espera la primera importación de assets (puede tardar unos minutos).
 4. Presiona **F5** para jugar desde el menú principal.
