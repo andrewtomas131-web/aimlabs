@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://nriuigacwwof" path="res://assets/player/modo_enemigos.png" id="5_wb0q5"]
 [ext_resource type="Texture2D" uid="uid://dr24uy6er1ydg" path="res://assets/player/modo_enemigos_vida.png" id="6_q85j6"]
 [ext_resource type="Texture2D" uid="uid://bh5oknpyp3sa0" path="res://assets/player/modo_seguir_enemigo.png" id="7_8g5eo"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="icono_mira"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqqt6"]
 content_margin_left = 20.0
@@ -223,12 +224,13 @@ offset_right = 414.0
 offset_bottom = 324.0
 theme_override_constants/separation = 8
 
-[node name="BrandIcon" type="Label" parent="MenuContent/BrandLockup" unique_id=1551962478]
+[node name="BrandIcon" type="TextureRect" parent="MenuContent/BrandLockup" unique_id=1551962478]
+custom_minimum_size = Vector2(68, 90)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.2784314, 0.84705883, 0.84313726, 1)
-theme_override_font_sizes/font_size = 65
-text = "▲
-"
+size_flags_vertical = 0
+texture = ExtResource("icono_mira")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="BrandName" type="Label" parent="MenuContent/BrandLockup" unique_id=259774989]
 layout_mode = 2

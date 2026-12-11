@@ -85,7 +85,7 @@ func _construir_barra_superior() -> void:
 	barra.offset_top = 6
 
 	var caja_precision := _crear_tarjeta(barra, "PRECISIÓN", 100)
-	_valor_precision = _crear_label("—", 17, COLOR_TEXTO)
+	_valor_precision = _crear_label("-", 17, COLOR_TEXTO)
 	caja_precision.add_child(_valor_precision)
 
 	var caja_puntos := _crear_tarjeta(barra, "PUNTOS", 140)
@@ -165,7 +165,7 @@ func _actualizar() -> void:
 	_valor_puntos.text = _formatear(puntos)
 
 	if Estadisticas.disparos_totales == 0:
-		_valor_precision.text = "—"
+		_valor_precision.text = "-"
 		_valor_precision.add_theme_color_override("font_color", COLOR_TEXTO)
 	else:
 		var precision: float = Estadisticas.porcentaje_aciertos()
