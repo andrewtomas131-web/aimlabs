@@ -24,7 +24,9 @@ func _ready() -> void:
 	if enemies_container != NodePath():
 		_container = get_node(enemies_container)
 	else:
-		_container = get_tree().current_scene
+		# 'owner' es la raiz de la escena del modo. No se usa current_scene
+		# porque al cargar con precarga todavia no apunta al modo en _ready.
+		_container = owner if owner else get_parent()
 
 	call_deferred("spawn_enemy")
 
