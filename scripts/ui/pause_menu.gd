@@ -27,9 +27,48 @@ func _ready() -> void:
 	panel_configuracion.hide()
 	panel_configuracion.volver.connect(_on_configuracion_volver)
 
+## Segundos al iniciar el modo en los que no se pausa sola
+## (el navegador puede tardar en capturar el mouse).
+const ESPERA_INICIAL := 0.5
+## Tiempo minimo entre abrir y cerrar la pausa (evita que se abra y cierre en cadena).
+const ENFRIAMIENTO_PAUSA := 0.25
+var _tiempo_activo := 0.0
+var _ultimo_cambio_ms := -100000
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("ui_cancel", false):
+		get_viewport().set_input_as_handled()
+		if Time.get_ticks_msec() - _ultimo_cambio_ms < ENFRIAMIENTO_PAUSA * 1000.0:
+			return
+		# En el navegador, Esc lo usa el propio navegador para soltar el mouse
+		# y no deja volver a capturarlo con esa tecla. Ahi Esc solo pausa;
+		# para continuar se usa P o el boton CONTINUAR.
+		if get_tree().paused and OS.has_feature("web") and _es_escape(event):
+			return
 		toggle_pause()
+
+
+func _process(delta: float) -> void:
+	# Si el mouse se solto sin pasar por la pausa (Esc del navegador,
+	# Alt+Tab, clic fuera de la ventana), se abre la pausa sola.
+	if get_tree().paused:
+		return
+	_tiempo_activo += delta
+	if _tiempo_activo > ESPERA_INICIAL and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+		pause_game()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and not get_tree().paused and _tiempo_activo > ESPERA_INICIAL:
+		pause_game()
+
+
+func _es_escape(event: InputEvent) -> bool:
+	if not event is InputEventKey:
+		return false
+	var tecla := event as InputEventKey
+	return tecla.physical_keycode == KEY_ESCAPE or tecla.keycode == KEY_ESCAPE
 
 func toggle_pause() -> void:
 	if get_tree().paused:
@@ -38,6 +77,9 @@ func toggle_pause() -> void:
 		pause_game()
 
 func pause_game() -> void:
+	if get_tree().paused:
+		return
+	_ultimo_cambio_ms = Time.get_ticks_msec()
 	_actualizar_resumen()
 	_fondo.show()
 	panel.show()
@@ -45,6 +87,12 @@ func pause_game() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func resume_game() -> void:
+	if not get_tree().paused:
+		return
+	_ultimo_cambio_ms = Time.get_ticks_msec()
+	# Se reinicia la espera para darle tiempo al navegador de capturar el mouse
+	# antes de que la pausa automatica vuelva a revisar.
+	_tiempo_activo = 0.0
 	_fondo.hide()
 	panel.hide()
 	_mostrar_menu_principal_pausa()
