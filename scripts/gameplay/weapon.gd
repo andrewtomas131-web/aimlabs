@@ -77,8 +77,11 @@ func shoot() -> void:
 	if not shootRay.is_colliding():
 		if cilindro_activo:
 			cilindro_activo.registrar_fallo()
+		Estadisticas.registrar_fallo()
 		return
 	var target = shootRay.get_collider()
 	if target.is_in_group("target") and target.has_method("hit"):
 		var distancia = shootRay.global_position.distance_to(shootRay.get_collision_point())
 		target.hit(distancia)
+	else:
+		Estadisticas.registrar_fallo()
